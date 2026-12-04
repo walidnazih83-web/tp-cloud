@@ -1,66 +1,359 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TP Cloud</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WALID GAMING | Arcade</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            text-align: center;
-            background: #f0f4f8;
-        }
-
-        header {
-            background: #1565c0;
-            color: white;
-            padding: 35px;
-        }
-
-        img {
-            width: 350px;
-            max-width: 90%;
-            border-radius: 12px;
-            margin: 25px;
-        }
-
-        main {
-            padding: 25px;
-        }
-
-        footer {
-            background: #1565c0;
-            color: white;
-            padding: 20px;
-            margin-top: 30px;
-        }
-    </style>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090d18;
+ color:white;
+}
+header {
+ padding:25px 7%;
+ background:#11182b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:2px solid #00e5ff;
+}
+.logo {font-size:25px;font-weight:bold;color:#00e5ff}
+nav a {
+ color:white;text-decoration:none;margin-left:20px;
+}
+.hero {
+ text-align:center;padding:65px 15px;
+ background:linear-gradient(135deg,#11182b,#142c50);
+}
+.hero h1 {font-size:42px;color:#00e5ff}
+.hero p {color:#c4d0e5}
+.container {padding:35px 7%;max-width:1100px;margin:auto}
+.games {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card {
+ background:#151f35;
+ padding:25px;
+ border-radius:15px;
+ text-align:center;
+ border:1px solid #263b60;
+}
+.card .emoji {font-size:50px}
+button {
+ background:#00bcd4;
+ border:0;
+ padding:12px 22px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+button:hover {background:#00e5ff}
+.game {
+ display:none;
+ text-align:center;
+ background:#151f35;
+ padding:25px;
+ border-radius:15px;
+ margin-top:30px;
+}
+canvas {
+ background:#080e19;
+ border:2px solid #00bcd4;
+ max-width:100%;
+}
+#board {
+ display:grid;
+ grid-template-columns:repeat(3,85px);
+ justify-content:center;
+ gap:7px;
+}
+.cell {
+ background:#263b60;
+ height:85px;
+ font-size:35px;
+ color:white;
+ border-radius:8px;
+}
+#memory {
+ display:grid;
+ grid-template-columns:repeat(4,65px);
+ justify-content:center;
+ gap:8px;
+}
+.mem {
+ height:65px;
+ font-size:27px;
+ padding:5px;
+}
+footer {
+ text-align:center;
+ padding:25px;
+ background:#11182b;
+ margin-top:40px;
+ color:#00e5ff;
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Bienvenue sur notre site web</h1>
-        <p>Notre projet Cloud Computing</p>
-    </header>
+<header>
+ <div class="logo">🎮 WALID GAMING</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+ </nav>
+</header>
 
-    <main>
-        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"
-        alt="Technologie">
+<section class="hero" id="home">
+ <h1>WELCOME TO GAMING WORLD</h1>
+ <p>Play. Have Fun. Beat Your High Score!</p>
+ <a href="#games"><button>PLAY NOW</button></a>
+</section>
 
-        <h2>Présentation</h2>
+<section class="container" id="games">
+ <h2>🔥 OUR GAMES</h2>
 
-        <p>
-            Ce site web a été créé dans le cadre
-            du TP Déploiement d'un site web dans le Cloud.
-        </p>
-    </main>
+ <div class="games">
 
-    <footer>
-        Made by Walid, Driss, Youssef, Nabil
-    </footer>
+  <div class="card">
+   <div class="emoji">🐍</div>
+   <h3>Snake Game</h3>
+   <p>Eat food and grow your snake!</p>
+   <button onclick="openGame('snake')">PLAY</button>
+  </div>
 
+  <div class="card">
+   <div class="emoji">❌⭕</div>
+   <h3>Tic Tac Toe</h3>
+   <p>Challenge your friend!</p>
+   <button onclick="openGame('tic')">PLAY</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🧠</div>
+   <h3>Memory Game</h3>
+   <p>Find all matching pairs!</p>
+   <button onclick="openGame('memory')">PLAY</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🏎️</div>
+   <h3>Car Racing</h3>
+   <p>Avoid obstacles and survive!</p>
+   <button onclick="openGame('race')">PLAY</button>
+  </div>
+
+ </div>
+
+ <!-- SNAKE -->
+ <div class="game" id="snake">
+  <h2>🐍 Snake Game</h2>
+  <p>Score: <span id="snakeScore">0</span></p>
+  <canvas id="snakeCanvas" width="300" height="300"></canvas>
+  <p>Use Arrow Keys or WASD</p>
+  <button onclick="startSnake()">RESTART</button>
+ </div>
+
+ <!-- TIC TAC TOE -->
+ <div class="game" id="tic">
+  <h2>❌ Tic Tac Toe</h2>
+  <p id="ticStatus">Player X's turn</p>
+  <div id="board"></div>
+  <button onclick="resetTic()">RESTART</button>
+ </div>
+
+ <!-- MEMORY -->
+ <div class="game" id="memory">
+  <h2>🧠 Memory Game</h2>
+  <p>Moves: <span id="moves">0</span></p>
+  <div id="memoryBoard"></div>
+  <button onclick="startMemory()">RESTART</button>
+ </div>
+
+ <!-- RACING -->
+ <div class="game" id="race">
+  <h2>🏎️ Car Racing</h2>
+  <p>Score: <span id="raceScore">0</span></p>
+  <canvas id="raceCanvas" width="300" height="400"></canvas>
+  <p>Use ← → or A / D to move</p>
+  <button onclick="startRace()">START / RESTART</button>
+ </div>
+
+</section>
+
+<footer>
+ <p>Made by Walid, Driss, Youssef, Nabil</p>
+ <p>© 2026 WALID GAMING</p>
+</footer>
+
+<script>
+function openGame(id) {
+ document.querySelectorAll('.game').forEach(g=>g.style.display='none');
+ document.getElementById(id).style.display='block';
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ if(id==='snake') startSnake();
+ if(id==='tic') resetTic();
+ if(id==='memory') startMemory();
+ if(id==='race') drawRace();
+}
+
+// SNAKE GAME
+const sc=document.getElementById('snakeCanvas');
+const sx=sc.getContext('2d');
+let snake,food,dx,dy,ss,stimer;
+
+function startSnake(){
+ clearInterval(stimer);
+ snake=[{x:150,y:150},{x:140,y:150},{x:130,y:150}];
+ dx=10;dy=0;ss=0;newFood();
+ document.getElementById('snakeScore').textContent=0;
+ stimer=setInterval(snakeLoop,110);
+}
+function newFood(){
+ food={x:Math.floor(Math.random()*30)*10,
+ y:Math.floor(Math.random()*30)*10};
+}
+function snakeLoop(){
+ let head={x:snake[0].x+dx,y:snake[0].y+dy};
+ if(head.x<0||head.y<0||head.x>=300||head.y>=300||
+ snake.some(s=>s.x===head.x&&s.y===head.y)){
+ clearInterval(stimer);alert('Game Over! Score: '+ss);return;
+ }
+ snake.unshift(head);
+ if(head.x===food.x&&head.y===food.y){
+ ss+=10;document.getElementById('snakeScore').textContent=ss;newFood();
+ }else snake.pop();
+
+ sx.fillStyle='#080e19';sx.fillRect(0,0,300,300);
+ sx.fillStyle='#00e5ff';
+ snake.forEach(s=>sx.fillRect(s.x,s.y,9,9));
+ sx.fillStyle='#ff4444';sx.fillRect(food.x,food.y,10,10);
+}
+document.addEventListener('keydown',e=>{
+ let k=e.key.toLowerCase();
+ if(k==='arrowup'||k==='w'){if(dy===0){dx=0;dy=-10}}
+ if(k==='arrowdown'||k==='s'){if(dy===0){dx=0;dy=10}}
+ if(k==='arrowleft'||k==='a'){if(dx===0){dx=-10;dy=0}}
+ if(k==='arrowright'||k==='d'){if(dx===0){dx=10;dy=0}}
+});
+
+// TIC TAC TOE
+let cells,player,playing;
+function resetTic(){
+ cells=Array(9).fill('');
+ player='X';playing=true;
+ document.getElementById('ticStatus').textContent="Player X's turn";
+ let b=document.getElementById('board');b.innerHTML='';
+ cells.forEach((v,i)=>{
+  let btn=document.createElement('button');
+  btn.className='cell';
+  btn.onclick=()=>ticMove(i,btn);
+  b.appendChild(btn);
+ });
+}
+function ticMove(i,btn){
+ if(!playing||cells[i])return;
+ cells[i]=player;btn.textContent=player;
+ let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ if(wins.some(w=>w.every(x=>cells[x]===player))){
+  document.getElementById('ticStatus').textContent=player+' WINS! 🎉';
+  playing=false;return;
+ }
+ if(cells.every(Boolean)){
+  document.getElementById('ticStatus').textContent='DRAW!';
+  playing=false;return;
+ }
+ player=player==='X'?'O':'X';
+ document.getElementById('ticStatus').textContent="Player "+player+"'s turn";
+}
+
+// MEMORY GAME
+const emojis=['🍎','🍌','🍇','🍒','🍕','⚽','🚀','🎮'];
+let first=null,lock=false,moves=0,matches=0;
+function startMemory(){
+ let deck=[...emojis,...emojis].sort(()=>Math.random()-.5);
+ first=null;lock=false;moves=0;matches=0;
+ document.getElementById('moves').textContent=0;
+ let board=document.getElementById('memoryBoard');board.innerHTML='';
+ deck.forEach((emoji)=>{
+  let btn=document.createElement('button');
+  btn.className='mem';btn.textContent='❔';
+  btn.onclick=()=>{
+   if(lock||btn.dataset.open||btn.dataset.done)return;
+   btn.textContent=emoji;btn.dataset.open='1';
+   if(!first){first={btn,emoji};return}
+   moves++;document.getElementById('moves').textContent=moves;
+   if(first.emoji===emoji){
+    first.btn.dataset.done='1';btn.dataset.done='1';
+    matches++;first=null;
+    if(matches===8)setTimeout(()=>alert('You Win! 🎉'),200);
+   }else{
+    lock=true;let old=first;first=null;
+    setTimeout(()=>{
+     old.btn.textContent='❔';btn.textContent='❔';
+     delete old.btn.dataset.open;delete btn.dataset.open;
+     lock=false;
+    },750);
+   }
+  };
+  board.appendChild(btn);
+ });
+}
+
+// CAR RACING
+const rc=document.getElementById('raceCanvas');
+const rx=rc.getContext('2d');
+let carX=130,obstacles=[],rs=0,running=false,frame=0;
+function drawRace(){
+ rx.fillStyle='#202b36';rx.fillRect(0,0,300,400);
+ rx.fillStyle='white';
+ for(let y=0;y<400;y+=70){
+  rx.fillRect(98,y,4,35);rx.fillRect(198,y,4,35);
+ }
+ rx.font='30px Arial';rx.fillText('🏎️',carX,355);
+}
+function startRace(){
+ running=true;carX=130;obstacles=[];rs=0;frame=0;
+ document.getElementById('raceScore').textContent=0;
+ raceLoop();
+}
+function raceLoop(){
+ if(!running)return;
+ frame++;
+ rx.fillStyle='#202b36';rx.fillRect(0,0,300,400);
+ rx.fillStyle='white';
+ for(let y=(frame%70)-70;y<400;y+=70){
+  rx.fillRect(98,y,4,35);rx.fillRect(198,y,4,35);
+ }
+ if(frame%65===0){
+  obstacles.push({x:[40,130,220][Math.floor(Math.random()*3)],y:-35});
+ }
+ rx.font='30px Arial';
+ rx.fillText('🏎️',carX,355);
+ obstacles.forEach(o=>{
+  o.y+=5;
+  rx.fillText('🚧',o.x,o.y);
+  if(o.y>320&&o.y<365&&Math.abs(o.x-carX)<30){
+   running=false;alert('Game Over! Score: '+rs);return;
+  }
+ });
+ obstacles=obstacles.filter(o=>o.y<420);
+ if(frame%15===0){rs++;document.getElementById('raceScore').textContent=rs}
+ requestAnimationFrame(raceLoop);
+}
+document.addEventListener('keydown',e=>{
+ if(!running)return;
+ if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')carX=Math.max(10,carX-30);
+ if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')carX=Math.min(260,carX+30);
+});
+</script>
 </body>
 </html>
